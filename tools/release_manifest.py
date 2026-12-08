@@ -7,7 +7,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DIRECTORIES = {"career_agent", "auto_apply", "templates", "job_list", "tools", "examples", "docs", "tests", ".agents", ".githooks", ".github"}
-FILES = {"README.md", "AGENTS.md", "requirements.txt", "career.py", "bootstrap.py", ".gitignore"}
+FILES = {"README.md", "AGENTS.md", "LICENSE", "PRIVACY.md", "SECURITY.md", "CONTRIBUTING.md",
+         "CODE_OF_CONDUCT.md", "CHANGELOG.md", "requirements.txt", "career.py", "bootstrap.py", ".gitignore"}
 EXTENSIONS = {".py", ".md", ".txt", ".json", ".css", ".js", ".yaml", ".yml"}
 
 

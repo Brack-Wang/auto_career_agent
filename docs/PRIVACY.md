@@ -1,5 +1,7 @@
 # Privacy and publication
 
+For the user-facing data handling, retention and deletion notice, read [PRIVACY.md](../PRIVACY.md). This guide covers technical storage and publication safeguards.
+
 Public source includes blank templates, local scripts, workflow instructions and fictional fixtures. Private runtime includes identity/contact details, full resume bytes and extracted text, education/employment facts, job preferences, authorization history, role assessments, applications and receipts. Even public job details become private when combined with a person's choices/history, so the runtime keeps all of them under `.career-private/`.
 
 Files are created with mode 0600 and the private root/directories with 0700 on supported systems. Writes use atomic file replacement. This is filesystem access control, not encryption. The local Python tools do not make model or network calls for resume processing. The host agent may process content through its own model/tool provider when you share a resume or ask it to read local files; that provider's settings and policies apply. Git ignore rules do not control cloud backups, manual sharing, other programs or a compromised account.

@@ -27,6 +27,9 @@ class DeploymentTests(unittest.TestCase):
         (self.project / "AGENTS.md").write_text("# Existing instructions\nKeep this text.\n")
         (self.project / ".gitignore").write_text("build/\n")
         install(self.project)
+        # Redistributed installations must retain the license and policy documents.
+        for name in ("LICENSE", "PRIVACY.md", "SECURITY.md", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "CHANGELOG.md"):
+            self.assertEqual((self.project / ".career-agent" / name).read_bytes(), (CODE / name).read_bytes())
         identity = read(self.project / ".career-private/profile/applicant.json")["candidate_id"]
         write(self.project / ".career-private/permissions.json", {"mode": "paused", "history": ["preserve"]})
         install(self.project)

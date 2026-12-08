@@ -1,0 +1,26 @@
+name: Feature request
+description: Propose a concrete improvement to the career workflow.
+title: "[Feature]: "
+body:
+  - type: markdown
+    attributes:
+      value: Describe the workflow with fictional examples. Keep applicant data and credentials out of public reports.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or user need
+      description: What are you trying to accomplish, and where does the current workflow stop?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: Describe the intended result and any alternatives considered.
+    validations:
+      required: true
+  - type: textarea
+    id: boundaries
+    attributes:
+      label: Data and authorization considerations
+      description: Note any new external service, private data, browser permission or action scope the feature needs.

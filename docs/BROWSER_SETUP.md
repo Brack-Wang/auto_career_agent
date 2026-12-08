@@ -7,7 +7,7 @@ The default LinkedIn/X workflow uses the user's existing Chrome profile. Prepare
 1. In the desktop app, open **Settings > Computer Use**, choose Chrome (under **More browsers** if needed), and follow the official extension-store link shown there.
 2. Enable the extension in the Chrome profile you intend to use. Return to the app and check that Chrome shows **Manage**.
 3. In that same Chrome profile, sign in to LinkedIn and X yourself. Keep that browser available.
-4. Start or reopen the Codex chat with **@Chrome** available. Allow the site access needed for LinkedIn and X when prompted; discovery does not require file-upload access.
+4. Start or reopen the Codex chat with `@Chrome` available. Allow the site access needed for LinkedIn and X when prompted; discovery does not require file-upload access.
 
 These steps follow the [official ChatGPT browser extension setup](https://learn.chatgpt.com/docs/chrome-extension). The [built-in browser](https://learn.chatgpt.com/docs/browser) has a separate session; regular Chrome sign-ins are available through the extension. Sessions can expire and websites can request verification again.
 
