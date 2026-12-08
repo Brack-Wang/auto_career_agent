@@ -1,0 +1,3 @@
+# Core and discovery helpers use Python standard library only.
+# Python >= 3.10. POSIX/WSL required for discovery locking.
+# Optional system programs: Poppler; LaTeX for tailored CV compilation.

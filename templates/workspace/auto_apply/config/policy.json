@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "current_mode": "setup",
+  "live_executor_implemented": false,
+  "candidate_account": null,
+  "outreach_email_in_scope": false,
+  "browser_mutation_concurrency": 1,
+  "browser_driver": "receiving_agent_supported_tools",
+  "retry": {
+    "uncertain_submission": "reconcile_before_retry"
+  },
+  "candidate_sources": [
+    "profile/applicant.json",
+    "profile/answers.json",
+    "profile/sources.json"
+  ],
+  "cv": "resume/CV.pdf"
+}

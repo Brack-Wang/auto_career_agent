@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "status": "requires_current_role_review",
+  "calendar_month_caps_supported": false,
+  "same_role_cooldown_supported": false,
+  "records": []
+}

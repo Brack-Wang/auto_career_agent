@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "configuration_status": "needs_user_setup",
+  "default_mode": "discover",
+  "discovery_paused": true,
+  "applications_paused": true,
+  "authorization": {
+    "fill": false,
+    "upload": false,
+    "submit": false,
+    "outreach": false
+  },
+  "schedule": {
+    "enabled": false,
+    "timezone": "UTC",
+    "local_time": null
+  },
+  "target": {
+    "countries": [],
+    "locations": [],
+    "role_families": [],
+    "research_interests": [],
+    "year": null,
+    "seasons": []
+  },
+  "excluded_companies": [],
+  "save_only_companies": [],
+  "excluded_role_domains": [],
+  "company_aliases": {},
+  "primary_channels": [
+    "official_careers",
+    "linkedin_jobs"
+  ],
+  "secondary_channels": [
+    "recruiting_posts",
+    "indeed"
+  ],
+  "cv_mode": "original",
+  "concurrency": {
+    "browser_owners": 1,
+    "shared_state_writers": 1,
+    "max_discovery_workers": 3
+  },
+  "daily_discovery_target": {
+    "minimum_unique_roles": null
+  },
+  "daily_application_target": {
+    "enabled": false,
+    "confirmed_unique_roles": 1,
+    "max_unique_companies": 150,
+    "company_limit_enabled": false,
+    "target_window": "daily",
+    "research_only": false
+  },
+  "persistence": {
+    "state_root": "job_list/discovery",
+    "ledger": "auto_apply/state/applications.sqlite"
+  },
+  "note": "Receiving user configures all scope, dates, preferences and permissions. No former user preferences are inherited.",
+  "priority_companies": []
+}

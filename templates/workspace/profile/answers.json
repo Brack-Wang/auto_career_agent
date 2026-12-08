@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "candidate_id": null,
+  "answers": [
+    {
+      "id": "first_name",
+      "answer": null,
+      "status": "unprovided",
+      "source_refs": [
+        "applicant.json#/identity/first_name"
+      ]
+    },
+    {
+      "id": "last_name",
+      "answer": null,
+      "status": "unprovided",
+      "source_refs": [
+        "applicant.json#/identity/last_name"
+      ]
+    },
+    {
+      "id": "full_name",
+      "answer": null,
+      "status": "unprovided",
+      "source_refs": [
+        "applicant.json#/identity/full_name"
+      ]
+    },
+    {
+      "id": "preferred_name",
+      "answer": null,
+      "status": "unprovided",
+      "source_refs": [
+        "applicant.json#/identity/preferred_name"
+      ]
+    },
+    {
+      "id": "email",
+      "answer": null,
+      "status": "unprovided",
+      "source_refs": [
+        "applicant.json#/contact/email"
+      ]
+    },
+    {
+      "id": "phone",
+      "answer": null,
+      "status": "unprovided",
+      "source_refs": [
+        "applicant.json#/contact/phone_display"
+      ]
+    },
+    {
+      "id": "postal_code",
+      "answer": null,
+      "status": "unprovided",
+      "source_refs": [
+        "applicant.json#/contact/postal_code"
+      ]
+    }
+  ]
+}

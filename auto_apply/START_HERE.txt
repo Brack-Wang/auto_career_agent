@@ -1,0 +1,9 @@
+Start at CODE/AGENTS.md and CODE/.agents/skills/career-agent/SKILL.md.
+CODE is the distribution root; PRIVATE defaults to the receiving project/.career-private.
+
+1. Run python3 <CODE>/career.py onboard, then doctor, from the receiving project root.
+2. Follow CODE/docs/ONBOARDING.md: import resume or use dialogue, propose facts, obtain actual confirmation, then save.
+3. Read PRIVATE/auto_apply/config/job_search.json and PRIVATE/permissions.json. Every preference and authorization belongs to this user. Defaults grant no website actions.
+4. Read CODE/auto_apply/docs/WORKFLOW.md and CONTRACTS.md. Discovery uses skills/job-search; applications use skills/apply-research-internship.
+5. All mutable paths below mean paths under PRIVATE. Preserve history, current authorizations, and unknown attempts. Check external/manual history before applying.
+6. The current agent provides browser/email tools. Local CLI commands never execute websites. Scheduling/outreach requires separate explicit instructions.

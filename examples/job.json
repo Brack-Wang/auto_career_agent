@@ -1,0 +1,15 @@
+{
+  "id": "RI-123456789abc",
+  "company": "Example Company",
+  "title": "Research Internship",
+  "req_id": "DEMO-1",
+  "url": "https://careers.example.invalid/jobs/DEMO-1",
+  "location": "Example location",
+  "season_type": "unspecified",
+  "research_type": "research",
+  "local_html": "evidence/DEMO-1.html",
+  "evidence_files": [
+    "job_list/evidence/DEMO-1.txt"
+  ],
+  "synthetic": true
+}

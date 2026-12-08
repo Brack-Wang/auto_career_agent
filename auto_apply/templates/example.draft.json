@@ -1,0 +1,14 @@
+{
+  "id": "example-invalid-name-email-v1",
+  "version": 1,
+  "status": "draft",
+  "origin": "https://example.invalid",
+  "ats": "fictitious example; no real ATS verified",
+  "locale": "en-US",
+  "form_fingerprint": "UNVERIFIED",
+  "steps": [{"field_id": "name", "label": "First name", "kind": "text", "answer_id": "first_name", "source_pointer": "/identity/first_name", "action": "fill"}],
+  "fixture_ids": [],
+  "reviewer": null,
+  "live_validation_evidence_ids": [],
+  "notes": "Structural example only. Store no candidate values, cookies, passwords, OTPs, or submit action."
+}

@@ -1,0 +1,7 @@
+{
+  "account_email": "candidate@example.invalid",
+  "site_origin": "https://careers.example.invalid",
+  "observed_origin": "https://careers.example.invalid",
+  "official_origin_verified": true,
+  "origin_evidence_id": "synthetic-origin"
+}

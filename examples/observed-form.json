@@ -1,0 +1,21 @@
+{
+  "origin": "https://careers.example.invalid",
+  "role_key": "example|demo",
+  "account": "candidate@example.invalid",
+  "page": "1-of-1",
+  "locale": "en-US",
+  "all_steps_observed": true,
+  "fields": [
+    {
+      "id": "first",
+      "label": "First name",
+      "help": "",
+      "kind": "text",
+      "required": true,
+      "section": "",
+      "options": [],
+      "value": "Demo"
+    }
+  ],
+  "validation_errors": []
+}

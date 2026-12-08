@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "candidate_id": null,
+  "identity": {
+    "first_name": null,
+    "last_name": null,
+    "full_name": null,
+    "preferred_name": null,
+    "source_ids": []
+  },
+  "contact": {
+    "email": null,
+    "phone_display": null,
+    "phone_e164": null,
+    "street_address": null,
+    "city": null,
+    "state": null,
+    "postal_code": null,
+    "country": null
+  },
+  "links": {
+    "homepage": null,
+    "github": null,
+    "linkedin": null,
+    "google_scholar": null
+  },
+  "education": [],
+  "academic_summary": {
+    "current_institution": null,
+    "current_degree": null,
+    "expected_graduation": null,
+    "gpa": null
+  },
+  "work_authorization": {
+    "country": null,
+    "current_authorization": null,
+    "future_sponsorship_required": null,
+    "citizenship": null
+  },
+  "availability": {
+    "earliest_start": null,
+    "latest_end": null,
+    "hours_per_week": null
+  },
+  "experience": [],
+  "skills": {},
+  "preferences": {
+    "countries_allowed": [],
+    "research_directions": [],
+    "excluded_companies": []
+  },
+  "application_history": {
+    "applications": [],
+    "external_application_history": []
+  },
+  "materials": {
+    "existing_resume_pdf": "resume/CV.pdf",
+    "existing_resume_tex": "resume/CV.tex"
+  },
+  "workflow_scope": {
+    "submit_applications_in_this_task": false,
+    "send_outreach_in_this_task": false
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "default_mode": "original",
+  "required_pdf_pages": null,
+  "tailored_companies": [],
+  "excluded_companies": [],
+  "company_aliases": {}
+}

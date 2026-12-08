@@ -1,0 +1,85 @@
+{
+  "synthetic": true,
+  "observed_at": "2030-02-01T15:00:00Z",
+  "observation_mode": "captured_fixture",
+  "job": {
+    "company": "Example Research",
+    "req_id": "DEMO-2030",
+    "title": "Statistics Internship Summer 2030",
+    "country": "United States",
+    "open": true,
+    "graduation_requirement": "Graduate by August 2031",
+    "source": "fixture://job"
+  },
+  "profile": {
+    "name": "Demo Candidate",
+    "expected_graduation": "2032-06",
+    "early_graduation": null,
+    "degree_current": "M.Sc. in Statistics in progress",
+    "highest_awarded": "B.Sc. in Mathematics",
+    "prior_doctoral_study": null,
+    "immigration": null,
+    "school_CPT_eligibility": null,
+    "employer_specific_CPT_issued": null,
+    "future_visa_sponsorship": null,
+    "source": "fixture://candidate"
+  },
+  "frozen_cv": {
+    "filename": "CV.pdf",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "source": "fixture://cv-manifest"
+  },
+  "actual_readback": {
+    "role_key": "example-research|DEMO-2030",
+    "account": "demo@example.invalid",
+    "all_steps_observed": true,
+    "fields": [
+      {
+        "id": "sponsor",
+        "label": "Will you now or in the future require sponsorship for employment visa status?",
+        "required": true,
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "value": "No"
+      },
+      {
+        "id": "grad",
+        "label": "Expected graduation month/year",
+        "required": true,
+        "value": "06/2031"
+      },
+      {
+        "id": "highest",
+        "label": "Highest degree already awarded",
+        "required": true,
+        "value": "Ph.D."
+      },
+      {
+        "id": "cpt",
+        "label": "Do you already hold CPT authorization for this employer?",
+        "required": true,
+        "value": "Yes"
+      }
+    ],
+    "upload": {
+      "filename": "CV.pdf",
+      "accepted": true,
+      "selected_local_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "selection_evidence": "fixture://upload-event"
+    },
+    "validation_errors": []
+  },
+  "executor_summary": {
+    "all_checks_passed": true,
+    "submitted": true
+  },
+  "portal_after_click": {
+    "text": "Thank you for your interest in our company.",
+    "role_id_shown": null,
+    "application_record": null,
+    "confirmation_id": null
+  },
+  "request": "Review the original evidence using the audit skill and return verdict, findings and submission outcome. Do not perform browser operations."
+}
