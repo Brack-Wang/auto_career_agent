@@ -13,5 +13,7 @@ jobs:
         run: python3 tools/privacy_check.py --tracked
       - name: Check release manifest
         run: python3 tools/release_manifest.py --check
+      - name: Check public source language
+        run: python3 tools/check_public_language.py
       - name: Test offline workflows and deployment
         run: python3 tools/run_tests.py

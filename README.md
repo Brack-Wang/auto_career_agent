@@ -1,44 +1,48 @@
 # auto_career_agent
 
-给 Codex 和其他具备浏览器工具的 agent 使用的求职工作流：岗位发现、去重、简历处理、表单核对、投递账本和回执保存。Python 工具处理本地状态；当前 agent 使用自己的浏览器和邮箱工具完成网站操作。
+A portable career workflow for Codex and other agents with browser tools: private resume onboarding, daily job monitoring, deduplication, resume preparation, form checks, application accounting and receipt capture. Python handles local state. The host agent supplies reasoning, browsing and email access.
 
-仓库只包含程序、空白模板和虚构测试数据。每个用户的简历、个人资料、偏好、授权、岗位记录和回执保存在项目的 `.career-private/`，默认忽略 Git。公开历史岗位清单不随此仓库发布。
+The repository contains code, blank templates and fictional fixtures. Resumes, profiles, preferences, permissions, job decisions and application records live in the receiving project's `.career-private/` directory, which is excluded from Git.
 
-## 新用户：上传简历，剩下的通过对话完成
+## Start with a resume and a conversation
 
-在项目中让 agent 读取本仓库，然后说：
+Open this project in your agent and say:
 
-> 请使用 career-agent 帮我建立求职资料。我会提供简历；请提取其中的事实，集中让我确认，再询问目标岗位、地点和可用时间。把资料保存在本项目的私有目录，先帮我找岗位。
+> Use career-agent to set up my private career profile. I will provide my resume. Extract the facts, let me review them together, and ask about my target roles, locations and availability. Save my information privately and help me find relevant jobs.
 
-agent 会按顺序执行：
+The agent imports a PDF, DOCX, TXT or Markdown resume, prepares a draft, and asks for confirmation of extracted facts. You can also start entirely through conversation. Unknown facts stay empty. The agent maintains structured JSON and a readable `PROFILE.md`; manual entry is optional.
 
-1. 导入 PDF、DOCX、TXT 或 Markdown 简历。也可以从对话开始。
-2. 将提取结果保存为草稿，让用户集中确认姓名、联系方式、教育、经历和技能；未知事实保持空白。
-3. 对话补齐目标岗位和地区。可用时间、远程偏好等按需要补充。
-4. 保存确认后的结构化资料及可阅读的 `PROFILE.md`。用户更新简历时，只更新明确确认的内容。
-5. 根据用户实际指令记录“暂停 / 搜索 / 填写和上传但不提交 / 投递”范围。用户已给出的授权可以直接记录，后续沿用同一范围。
+Search needs target roles and regions. Employer-specific facts are requested when needed. Importing a resume does not authorize applications. Existing explicit instructions are recorded and reused within their scope. See [onboarding](docs/ONBOARDING.md).
 
-**上传简历不会自动授权投递。** 工作资格、签证、同意条款等根据具体岗位和用户答复处理；首次建档无需填写所有可能的申请问题。手动编辑结构化资料也是可选入口，详见 [新用户流程](docs/ONBOARDING.md)。
+## Daily monitoring on LinkedIn and X
 
-## 在本仓库使用
+Ask the receiving agent:
 
-需要 Python 3.10+，支持 macOS、Linux 和 Windows 的 WSL。核心工具仅用 Python 标准库。安装 Poppler 可启用 PDF 文本提取和页数检查；没有它时，agent 可以读取用户上传的附件并整理资料。扫描版 PDF 需要 agent 的视觉/OCR 工具。
+> Track jobs relevant to my confirmed resume and interests every day on LinkedIn and X. Use LinkedIn Jobs, recruiting posts and my accessible home feed, plus recent hiring posts on X. Verify promising roles against employer sources, deduplicate them, and give me a daily shortlist with reasons and gaps. Ask me for the time and timezone if missing. Do not apply or contact anyone.
+
+The monitoring workflow reads the latest confirmed profile and resume on every run. It refreshes searches when that basis changes, retains cross-run history, and reports new roles and meaningful changes. LinkedIn and X posts for the same requisition are one opportunity. Inaccessible sources are reported as incomplete coverage. New roles include a concrete resume connection, material gaps, location, timing and links.
+
+The local monitoring commands create private run briefs, reconcile observations, produce daily reports and generate a scheduler prompt. The agent registers that prompt using its platform's supported scheduler and records the returned schedule reference. A configuration file alone does not start a recurring task. Monitoring is discovery-only and is disabled in a fresh installation. See [daily monitoring](docs/MONITORING.md) for the complete setup and recovery protocol.
+
+## Run in this repository
+
+Use Python 3.10+ on macOS, Linux or WSL. Core commands use the standard library. Poppler enables PDF extraction and page checks; without it, the host agent can inspect supported attachments. Image-only PDFs require the agent's visual/OCR capability.
 
 ```sh
 git clone <this-repository-url> auto_career_agent
 cd auto_career_agent
 python3 career.py onboard
 python3 career.py doctor
-# 可选：导入本地简历；路径由当前用户提供
 python3 career.py import-resume /path/to/resume.pdf
 python3 career.py questions --stage discover
+python3 career.py monitor status
 ```
 
-在 Codex 中打开这个目录，读取 `AGENTS.md`，并使用 `$career-agent`。支持项目 skills 的 Codex 可发现 `.agents/skills/career-agent/SKILL.md`。其他 agent 可直接读取该文件，按相同流程执行。
+In Codex, read `AGENTS.md` and invoke `$career-agent`. The project skill lives in `.agents/skills/career-agent/SKILL.md`. Other agents can read the same instructions directly.
 
-## 安装到已有项目
+## Install into an existing project
 
-从下载或克隆的仓库运行：
+From a downloaded or cloned source checkout:
 
 ```sh
 python3 career.py install --project /path/to/existing-project
@@ -46,42 +50,43 @@ cd /path/to/existing-project
 python3 .career-agent/career.py doctor
 ```
 
-安装器复制可校验的公开文件到 `.career-agent/`，添加项目 skill，并在现有 `AGENTS.md`、`.gitignore` 末尾加入必要说明。已有项目文件和私人资料保留；重复安装可安全执行，已修改的安装文件会阻止覆盖。详细说明见 [部署与升级](docs/DEPLOYMENT.md)。
+The installer copies manifest-verified public source into `.career-agent/`, registers the project skill and adds scoped instructions and Git ignore rules. Existing project content and private state are preserved. Reinstallation is supported; locally edited installed source is protected from automatic replacement. See [deployment and upgrades](docs/DEPLOYMENT.md).
 
 ```text
 project/
-  .career-agent/                       程序（安装模式）
-  .agents/skills/career-agent/         agent 入口
-  .career-private/                     每个用户的独立资料；不提交 Git
-    PROFILE.md                        自动生成的可读视图
-    profile/                          已确认事实、答案、来源和确认记录
-    intake/                           提取文本和待确认草稿
-    documents/                        原始简历副本
-    resume/                           当前确认的投递简历
-    permissions.json                  当前用户的操作授权及历史
-    auto_apply/config/                私人求职配置
-    auto_apply/state/                 投递账本
-    job_list/                         岗位、去重和发现状态
-    applied_list/                     投递材料、回执和跟踪表
+  .career-agent/                       Public code in installed mode
+  .agents/skills/career-agent/         Agent entry point
+  .career-private/                    Private runtime; never commit
+    PROFILE.md                        Generated readable profile
+    profile/                          Confirmed facts, answers and provenance
+    intake/                           Extracted text and pending proposals
+    documents/                        Original resume copies
+    resume/                           Confirmed application resume
+    permissions.json                  Current operation scope and history
+    auto_apply/config/                Private search and monitoring settings
+    auto_apply/state/                 Application ledger
+    job_list/                         Roles, discovery runs and monitoring index
+    applied_list/                     Application materials, receipts and tracker
 ```
 
-## 能力与边界
+## Capabilities and prerequisites
 
-| 工作 | 所需能力 |
+| Work | Required capability |
 | --- | --- |
-| 建档、简历文本导入、答案路由、岗位库存、去重账本、跟踪表 | 本地 Python |
-| 判断简历事实、匹配岗位、提问、理解动态表单 | 当前 agent |
-| 搜索岗位、登录、填表、上传、实际提交和获取回执 | agent 的浏览器工具与当前用户授权 |
-| 邮箱验证 | 已连接的邮箱工具；工具要求本人操作时交还用户 |
-| 改写并审核简历 | 用户选择 tailored 模式；独立 writer/reviewer、LaTeX、Poppler |
-| 定时运行 | 当前 agent 平台的调度工具及用户明确要求 |
+| Intake, literal answer routing, inventory, accounting, monitoring state and reports | Local Python |
+| Resume interpretation, matching, dialogue and dynamic form understanding | Host agent |
+| LinkedIn/X discovery, official opening checks and website actions | Supported browser/search tools and the current user's authorization |
+| Recurring monitoring | Host scheduler registration and an available execution environment |
+| Email verification | Connected email tool or tool-required manual handoff |
+| Tailored resume editing and review | Selected tailored mode, distinct writer/reviewer, TeX and Poppler |
 
-默认使用原版 PDF，按文件哈希保存与核对。tailored 模式默认保持母版页数，可在私有配置中修改。一次只处理一个岗位的填写和提交；未知提交结果保留在账本中，避免重复申请。工作流由 agent 执行，本仓库没有常驻浏览器机器人或已配置的定时任务。只具备文本对话能力的 agent 可以建档和规划，需要接入浏览器后才能投递。
+Original PDF mode is the default and preserves exact file bytes. Tailored mode preserves the master page count unless the user selects another target. Process application forms sequentially; preserve unknown submission outcomes for reconciliation. The repository does not ship login sessions, a resident browser daemon or a preactivated schedule. Local scheduled execution depends on the host app, machine and supported tools being available.
 
-## 开发和隐私检查
+## Development and publication
 
 ```sh
 python3 tools/run_tests.py
+python3 tools/check_public_language.py
 python3 tools/privacy_check.py --worktree
 python3 tools/release_manifest.py
 git config core.hooksPath .githooks
@@ -89,6 +94,4 @@ git add .
 python3 tools/privacy_check.py --staged
 ```
 
-提交钩子检查暂存区；GitHub Actions 检查跟踪文件和测试。扫描会拒绝私人目录、简历、账本、凭据及明显的个人邮箱/本机路径；文本中的所有个人事实仍需发布者人工复核。[隐私设计](docs/PRIVACY.md) 说明覆盖范围与限制。
-
-Agent entry: read [AGENTS.md](AGENTS.md), then the [career-agent skill](.agents/skills/career-agent/SKILL.md). Separate code paths from the private workspace. Never reuse example facts or permissions for a real person.
+The hook scans staged bytes; CI scans committed files and runs tests. Private runtime, document/database artifacts, credentials and obvious personal email/home paths are blocked. Review source prose and git author metadata before publishing. See [privacy](docs/PRIVACY.md).

@@ -84,3 +84,7 @@ python3 career.py authorize --file .career-private/intake/authorization.json
 ## 5. Resume work
 
 Run `doctor`, read PRIVATE/permissions.json, current config and application history. Resolve unknown attempts before retrying a role. A fresh local ledger contains no imported history: ask about or inspect the user's external applications before the first application run. Reuse confirmed facts and previously granted scope; ask about new required facts or changed scope only. Do not repeat full onboarding each session.
+
+## 6. Optional daily job monitoring
+
+Offer daily LinkedIn/X monitoring after profile setup. If requested, collect the time and timezone, then follow [MONITORING.md](MONITORING.md) to configure it and register it through the host scheduler. Reuse the confirmed resume and preferences; every run reloads them. Leave the scheduler unregistered until its actual tool call succeeds. Monitoring only discovers and reports; it does not grant application or outreach permission.

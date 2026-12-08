@@ -38,8 +38,8 @@ class DeploymentTests(unittest.TestCase):
         self.assertTrue((self.project / ".gitignore").read_text().startswith("build/"))
         result = subprocess.run([sys.executable, ".career-agent/career.py", "doctor"], cwd=self.project, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
-        for command in ("inventory", "tracker"):
-            result = subprocess.run([sys.executable, ".career-agent/career.py", command], cwd=self.project, capture_output=True, text=True)
+        for command in (["inventory"], ["tracker"], ["monitor", "status"]):
+            result = subprocess.run([sys.executable, ".career-agent/career.py", *command], cwd=self.project, capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stderr)
         self.git("init", "-q")
         self.assertEqual(self.git("check-ignore", ".career-private/profile/applicant.json").decode().strip(), ".career-private/profile/applicant.json")

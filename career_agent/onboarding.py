@@ -247,20 +247,20 @@ def questions(root, stage):
     root = init(root)
     app, search = read(root / "profile/applicant.json"), read(root / "auto_apply/config/job_search.json")
     missing = []
-    for key, question in [("role_families", "想找哪些岗位类型？"), ("countries", "考虑哪些国家或地区？")]:
+    for key, question in [("role_families", "Which types of roles are you looking for?"), ("countries", "Which countries or regions should the search cover?")]:
         if not search["target"].get(key):
             missing.append({"field": "search.target." + key, "question": question})
-    optional = [{"field": "availability", "question": "有明确的开始/结束时间或每周工时要求吗？可暂时留空。"},
-                {"field": "search.target.locations", "question": "对城市、远程办公或搬迁有偏好吗？"}]
+    optional = [{"field": "availability", "question": "Do you have availability dates or weekly-hour requirements? You can leave this open."},
+                {"field": "search.target.locations", "question": "Do you have city, remote-work or relocation preferences?"}]
     if stage == "apply":
-        for group, key, question in [("identity", "full_name", "申请时应使用什么姓名？"),
-                                     ("contact", "email", "申请时使用哪个邮箱？")]:
+        for group, key, question in [("identity", "full_name", "What name should be used on applications?"),
+                                     ("contact", "email", "Which email address should be used for applications?")]:
             if not app[group].get(key):
                 missing.append({"field": "applicant." + group + "." + key, "question": question})
         active = read(root / "resume/active.json") if (root / "resume/active.json").exists() else {}
         pdf = root / "resume/CV.pdf"
         if not pdf.is_file() or active.get("sha256") != sha(pdf.read_bytes()):
-            missing.append({"field": "resume", "question": "请选择并确认用于投递的 PDF 简历。"})
+            missing.append({"field": "resume", "question": "Please select and confirm the PDF resume to use for applications."})
     return {"stage": stage, "profile_ready_for_stage": not missing, "required_questions": missing,
             "optional_questions": optional, "permission": read(root / "permissions.json")["mode"],
             "note": "Readiness is local setup only. Each role still needs eligibility, history and live form checks. Ask job-specific facts only when needed."}

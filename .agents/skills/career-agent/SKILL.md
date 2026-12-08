@@ -1,6 +1,6 @@
 ---
 name: career-agent
-description: Set up a private career profile from a resume or dialogue, find and track jobs, and execute explicitly authorized applications with the host agent's browser. Use when the user requests career onboarding, job discovery, resume preparation or application tracking in this project.
+description: Set up a private career profile from a resume or dialogue, monitor relevant LinkedIn and X jobs daily, and execute explicitly authorized applications with the host agent's browser. Use for career onboarding, recurring job discovery, resume preparation or application tracking in this project.
 ---
 
 # Career agent
@@ -13,5 +13,6 @@ Find CODE: project `.career-agent/` when installed, otherwise the repository con
 4. Read existing permissions. If the user has asked for a mode and scope, record that exact instruction with `authorize`; reuse it within scope. Onboarding alone remains paused. `prepare` permits filling/uploading; `apply` also permits final submission. Explain these actions before resolving an ambiguous request. No command itself operates a website.
 5. For discovery read CODE/auto_apply/skills/job-search/SKILL.md and its state reference. For applications read CODE/auto_apply/skills/apply-research-internship/SKILL.md, WORKFLOW and CONTRACTS. All mutable paths in those workflows are under PRIVATE. Current agent tools provide browser/email access; check those capabilities before promising execution.
 6. Preserve factual source links, actual opening-check times, unknown outcomes and submitted history. Ask only the questions blocking the current phase/role. Save results and update the tracker after each role. Keep public source files free of personal data.
+7. If the user asks for daily/recurring monitoring, read CODE/docs/MONITORING.md. Reuse a confirmed time/timezone or ask for missing scheduling details. Configure the private monitor and register it through the host scheduler, preferring an existing matching task. Record the actual returned schedule reference; a local config is not activation. Each run reads the latest resume/profile, searches configured LinkedIn and X channels, and saves new/changed roles with fit, gaps and coverage. Monitoring never fills, uploads, submits or sends outreach. A question about this feature does not resume a paused personal schedule.
 
 Supporting documents are in CODE/docs and CODE/auto_apply/docs. Python helpers are local only. Never copy example confirmations, receipt fixtures or prior-user permissions into real state.

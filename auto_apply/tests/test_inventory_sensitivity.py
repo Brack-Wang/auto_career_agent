@@ -265,7 +265,7 @@ class SensitiveInventoryTests(unittest.TestCase):
             self.write("job_list/" + name + ".json", [])
         (self.root / "job_list/sensitivity_reviews").mkdir()
         record = self.export_record(source_list="confirmed_jobs.json", url=self.jobs[0]["url"],
-                                    reason_zh="Export review only", evidence=[{
+                                    reason="Export review only", evidence=[{
                                         "url": self.jobs[0]["url"], "quote": "Export review question",
                                     }])
         self.write("job_list/sensitivity_reviews/government.json", {"records": []})
@@ -282,7 +282,7 @@ class SensitiveInventoryTests(unittest.TestCase):
         self.assertEqual(released["source_list"], "confirmed_jobs.json")
         self.assertEqual(released["evidence"], record["evidence"])
         self.assertIn("explicit-user-fixture", result["export_override_source"]["source_ids"])
-        self.assertIn("已按用户明确决定解除出口暂缓", builder.render(result))
+        self.assertIn("Export holds released by explicit user instruction", builder.render(result))
         for path, before in originals.items(): self.assertEqual(path.read_bytes(), before)
 
 

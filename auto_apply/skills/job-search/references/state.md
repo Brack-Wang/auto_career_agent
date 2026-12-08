@@ -1,5 +1,7 @@
 # Durable discovery state
 
+Daily monitoring uses this same run lock through `career.py monitor start/finish`. Its cross-run index is implemented separately at PRIVATE/job_list/monitoring/index.json, and its observations/reports live beside the helper artifacts in each run directory. Monitoring does not rewrite helper-owned shards or merged.json. See CODE/docs/MONITORING.md; an empty helper merged.json does not mean a monitoring report contains no roles.
+
 Day-wide/campaign progress is coordinator-owned, distinct from helper-owned per-run state. Apply current user scope and counters; older DAILY_TARGET prose must not restore superseded fallback or company limits. Read-only daily_progress.py derives confirmed and unresolved submission counts from the existing ledger; do not manufacture new receipts or reset history in the daily JSON. Company evidence entries use outcome completed/access_failed, with detailed disposition in reason. Normalize canonical req comparisons to the ledger case-insensitive key before cross-run counting; immutable discovery shards stay unchanged.
 
 Default `STATE`: workspace `job_list/discovery`. Only the coordinator invokes the helper. Workers write **outside** the helper-owned `shards/` archive, e.g. `STATE/runs/RUN/inbox/AGENT/SHARD.json`, with their own evidence files. The coordinator supplies normalized employer names from the configured, evidence-supported aliases.

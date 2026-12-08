@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "enabled": false,
+  "timezone": null,
+  "daily_time": null,
+  "channels": ["linkedin_jobs", "linkedin_posts", "linkedin_feed", "x_posts"],
+  "initial_lookback_days": 7,
+  "overlap_hours": 48,
+  "shortlist_limit": 10,
+  "watch_urls": [],
+  "scheduler": null,
+  "authorization_history": []
+}

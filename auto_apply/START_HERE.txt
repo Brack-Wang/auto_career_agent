@@ -7,3 +7,4 @@ CODE is the distribution root; PRIVATE defaults to the receiving project/.career
 4. Read CODE/auto_apply/docs/WORKFLOW.md and CONTRACTS.md. Discovery uses skills/job-search; applications use skills/apply-research-internship.
 5. All mutable paths below mean paths under PRIVATE. Preserve history, current authorizations, and unknown attempts. Check external/manual history before applying.
 6. The current agent provides browser/email tools. Local CLI commands never execute websites. Scheduling/outreach requires separate explicit instructions.
+7. For daily resume-based LinkedIn/X tracking, read CODE/docs/MONITORING.md. Configure privately, register through the host scheduler, and use monitor start/finish for discovery-only runs. Preserve paused schedules unless the user explicitly resumes them.

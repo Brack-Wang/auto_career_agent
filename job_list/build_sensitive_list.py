@@ -19,19 +19,19 @@ from apply_core.inventory import (resolve_sensitivity_statuses, sensitivity_revi
                                   export_review_overrides, partition_sensitivity_reviews)
 
 POOLS = {
-    "confirmed_jobs.json": "原主清单",
-    "open_not_eligible.json": "原条件不符清单",
-    "pending_season.json": "原档期待确认清单",
+    "confirmed_jobs.json": "Primary list",
+    "open_not_eligible.json": "Eligibility review list",
+    "pending_season.json": "Timing review list",
 }
 REVIEWS = ["sensitivity_reviews/government.json",
            "sensitivity_reviews/export.json"]
 OVERRIDES = "sensitivity_overrides.json"
-LABELS = {"blocked_military_government": "军方 / 政府 · 不投",
-          "hold_export_review": "出口审查 · 暂缓",
-          "hold_sensitive_review": "敏感关联 · 待审"}
-FIT = {"high": "高匹配", "medium": "中匹配", "low": "低匹配"}
-RESEARCH = {"research": "研究岗", "applied_research": "应用研究",
-            "research_engineering": "研究工程", "engineering": "工程岗"}
+LABELS = {"blocked_military_government": "Military / government - excluded",
+          "hold_export_review": "Export review - on hold",
+          "hold_sensitive_review": "Sensitive role - review needed"}
+FIT = {"high": "High fit", "medium": "Medium fit", "low": "Low fit"}
+RESEARCH = {"research": "Research", "applied_research": "Applied research",
+            "research_engineering": "Research engineering", "engineering": "Engineering"}
 
 
 def read(name):
@@ -40,7 +40,7 @@ def read(name):
 
 def text(value):
     if isinstance(value, list):
-        return "；".join(text(v) for v in value)
+        return "; ".join(text(v) for v in value)
     return str(value or "")
 
 
@@ -81,7 +81,7 @@ def merge():
                 recorded_source += ".json"
             if recorded_source != source or record["url"] != job["url"]:
                 raise ValueError("Review does not match canonical source/link " + job_id)
-            if not record.get("reason_zh") or not record.get("evidence"):
+            if not record.get("reason", record.get("reason_zh")) or not record.get("evidence"):
                 raise ValueError("Missing semantic reason/evidence " + job_id)
             for evidence in record["evidence"]:
                 anchor(evidence["url"], "source")
@@ -105,7 +105,7 @@ def merge():
             "sensitivity_status": status,
             "review_statuses": sorted({r["sensitivity_status"] for r in records}),
             "categories": sorted({c for r in records for c in r["categories"]}),
-            "reason_zh": "\n".join(dict.fromkeys(r["reason_zh"] for r in records)),
+            "reason": "\n".join(dict.fromkeys(r.get("reason", r.get("reason_zh")) for r in records)),
             "evidence": evidence,
             "previous_job_checked_at": job.get("checked_at"),
             "job_opening_reverified_in_this_review": False,
@@ -160,21 +160,21 @@ def row(record):
     evidence = []
     for item in r["evidence"]:
         evidence.append('<li><blockquote>' + esc(item["quote"]) + '</blockquote>' +
-                        anchor(item["url"], "查看原始来源") + '</li>')
-    context = ('<p><b>研究匹配：</b>' + esc(r.get("match_reason")) + '</p>'
-               '<p><b>原档期依据：</b>' + esc(r.get("season_evidence")) + '</p>'
-               '<p><b>其他条件：</b>' + esc(r.get("eligibility_caveats")) + '</p>')
-    search = " ".join(text(r.get(k)) for k in ("company", "title", "reason_zh", "location", "req_id"))
+                        anchor(item["url"], "View original source") + '</li>')
+    context = ('<p><b>Research fit: </b>' + esc(r.get("match_reason")) + '</p>'
+               '<p><b>Recorded timing evidence: </b>' + esc(r.get("season_evidence")) + '</p>'
+               '<p><b>Other conditions: </b>' + esc(r.get("eligibility_caveats")) + '</p>')
+    search = " ".join(text(r.get(k)) for k in ("company", "title", "reason", "location", "req_id"))
     return (f'<tr data-source="{esc(r["source_list"])}" data-status="{esc(r["sensitivity_status"])}" '
             f'data-search="{esc(search.lower())}" id="{esc(r["job_id"])}">'
             f'<td><strong>{esc(r["company"])}</strong><p>{anchor(r["url"], r["title"])}</p>'
             f'<small>{esc(r["req_id"] or r["job_id"])}</small><p class="location">{esc(r["location"])}</p></td>'
             f'<td><span class="badge {esc(r["sensitivity_status"])}">{esc(LABELS[r["sensitivity_status"]])}</span>'
-            f'<p>{esc(FIT.get(r["fit"], "待判断"))} · {esc(RESEARCH.get(r["research_type"], "待判断"))}</p>'
+            f'<p>{esc(FIT.get(r["fit"], "Not assessed"))} · {esc(RESEARCH.get(r["research_type"], "Not assessed"))}</p>'
             f'<small>{esc(POOLS[r["source_list"]])}</small></td>'
-            f'<td class="reason"><p>{esc(r["reason_zh"])}</p>'
-            f'<details><summary>原文证据与岗位背景</summary><ul class="evidence">{"".join(evidence)}</ul>{context}'
-            f'<small>岗位开放状态原核查：{esc(r["previous_job_checked_at"])}</small></details></td></tr>')
+            f'<td class="reason"><p>{esc(r["reason"])}</p>'
+            f'<details><summary>Source evidence and role context</summary><ul class="evidence">{"".join(evidence)}</ul>{context}'
+            f'<small>Original opening check: {esc(r["previous_job_checked_at"])}</small></details></td></tr>')
 
 
 def render(data):
@@ -187,25 +187,25 @@ def render(data):
     approved_links = ''.join('<li>' + esc(record['company']) + ' · ' + anchor(record['url'], record['title']) +
                             ' <small>(' + esc(POOLS[record['source_list']]) + ')</small></li>' for record in approved)
     return f'''<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>敏感岗位 · Local review</title><link rel="stylesheet" href="sensitive.css"><script defer src="sensitive.js"></script></head>
-<body><header><a href="../applied_list/tracker.html">← 返回普通岗位清单</a><span>LOCAL ROLE REVIEW</span></header>
-<main><p class="eyebrow">独立保存 · 暂不进入投递流程</p><h1>敏感岗位，单独审阅。</h1>
-<p class="intro">根据接收方配置和明确审查记录展示岗位分类。每条结论保留来源，使用前核对当前岗位要求。</p>
-<section class="stats" aria-label="全库敏感分类统计">{cards}</section>
-<p class="summary">共 {counts['total']} 个敏感条目：原主清单 {main} 个，其他清单 {counts['total']-main} 个。原始岗位与勾选记录保留；勾选「保留」不会解除暂停。</p>
-<details><summary>已按用户明确决定解除出口暂缓：{len(approved)} 项</summary>
-<p>只展示接收方明确记录的例外范围。其他资格与限制继续按该岗位核对。原审查证据保存在结构化清单的 approved_export_reviews。</p><ul>{approved_links}</ul></details>
-<section class="toolbar" aria-label="筛选敏感岗位">
-<label>搜索<input id="search" type="search" placeholder="公司、岗位、原因…"></label>
-<label>来源范围<select id="source"><option value="confirmed_jobs.json" selected>原主清单 · {main} 项</option><option value="all">全部来源 · {counts['total']} 项</option><option value="open_not_eligible.json">原条件不符清单</option><option value="pending_season.json">原档期待确认清单</option></select></label>
-<label>敏感类型<select id="category"><option value="all">全部类型</option>{''.join(f'<option value="{status}">{esc(label)}</option>' for status,label in LABELS.items())}</select></label>
-</section><p id="result-count" role="status">共 {counts['total']} 项（加载后默认显示原主清单）</p>
-<div class="table-wrap"><table><thead><tr><th scope="col">公司 / 岗位链接</th><th scope="col">分类与匹配</th><th scope="col">暂缓或排除原因</th></tr></thead><tbody>{rows}</tbody></table></div>
-<p id="empty" hidden>此筛选下没有敏感岗位。</p>
-<footer><p>分类更新：{esc(data['updated_at'][:10])}。基于现有岗位资料、可用的官网存档及定向官网核查；本次未重新验证所有岗位仍开放。其他清单的条目仍保留原有档期或资格问题。</p>
-<p>未标记不等于已确认无敏感因素；填写或上传前仍须核查最新岗位、雇主与申请表。退伍军人平等就业条款不单独作为敏感依据。</p>
-<p><a href="sensitive_jobs.json">查看结构化清单与证据路径</a></p></footer></main></body></html>'''
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sensitive roles - local review</title><link rel="stylesheet" href="sensitive.css"><script defer src="sensitive.js"></script></head>
+<body><header><a href="../applied_list/tracker.html">← Back to job tracker</a><span>LOCAL ROLE REVIEW</span></header>
+<main><p class="eyebrow">Saved separately - applications on hold</p><h1>Review sensitive roles separately.</h1>
+<p class="intro">Classifications reflect the current user configuration and explicit review records. Check current requirements before acting.</p>
+<section class="stats" aria-label="Sensitive-role totals">{cards}</section>
+<p class="summary">{counts['total']} sensitive records: {main} from the primary list and {counts['total']-main} from other lists. Original roles and choices are preserved. Choosing keep does not release a hold.</p>
+<details><summary>Export holds released by explicit user instruction: {len(approved)} records</summary>
+<p>Only explicitly recorded exceptions are shown. Other requirements still apply. Original evidence remains in approved_export_reviews.</p><ul>{approved_links}</ul></details>
+<section class="toolbar" aria-label="Filter sensitive roles">
+<label>Search<input id="search" type="search" placeholder="Company, role, reason..."></label>
+<label>Source list<select id="source"><option value="confirmed_jobs.json" selected>Primary list · {main} records</option><option value="all">All sources · {counts['total']} records</option><option value="open_not_eligible.json">Eligibility review list</option><option value="pending_season.json">Timing review list</option></select></label>
+<label>Review category<select id="category"><option value="all">All categories</option>{''.join(f'<option value="{status}">{esc(label)}</option>' for status,label in LABELS.items())}</select></label>
+</section><p id="result-count" role="status">{counts['total']} records; the primary list is shown by default</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Company / posting</th><th scope="col">Category and fit</th><th scope="col">Reason for hold or exclusion</th></tr></thead><tbody>{rows}</tbody></table></div>
+<p id="empty" hidden>No sensitive roles match these filters.</p>
+<footer><p>Classification updated: {esc(data['updated_at'][:10])}. Based on saved roles, official snapshots and targeted checks. This report does not reverify all openings. Timing and eligibility issues remain attached to each role.</p>
+<p>Unflagged roles still require current role, employer and form checks. Routine veteran EEO language alone is not grounds for classification.</p>
+<p><a href="sensitive_jobs.json">View structured records and evidence paths</a></p></footer></main></body></html>'''
 
 
 def main():

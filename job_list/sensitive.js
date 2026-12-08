@@ -13,7 +13,7 @@ function filterRows() {
     row.hidden = !show;
     if (show) count++;
   }
-  document.getElementById('result-count').textContent = `显示 ${count} / ${rows.length} 项 · 均暂停自动投递`;
+  document.getElementById('result-count').textContent = `Showing ${count} / ${rows.length} records - automatic applications on hold`;
   document.getElementById('empty').hidden = count !== 0;
 }
 search.addEventListener('input', filterRows);

@@ -1,6 +1,6 @@
 interface:
   display_name: "Career Agent"
-  short_description: "Private career onboarding and authorized applications"
+  short_description: "Private career profiles, daily monitoring and applications"
   default_prompt: "Use $career-agent to set up my private career profile from my resume and find relevant jobs."
 policy:
   allow_implicit_invocation: true
