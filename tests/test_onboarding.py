@@ -126,6 +126,20 @@ class OnboardingTests(unittest.TestCase):
         write(self.root / "resume/CV.pdf", b"changed")
         self.assertFalse(questions(self.root, "apply")["profile_ready_for_stage"])
 
+    def test_later_skill_category_preserves_existing_categories(self):
+        confirm(self.root, self.proposal({"applicant": {"skills": {"programming": ["Python"]}}}), self.evidence)
+        confirm(self.root, self.proposal({"applicant": {"skills": {"methods": ["retrieval"]}}}), self.evidence)
+        self.assertEqual(read(self.root / "profile/applicant.json")["skills"],
+                         {"programming": ["Python"], "methods": ["retrieval"]})
+        confirm(self.root, self.proposal({"applicant": {"skills": {"methods": []}}}), self.evidence)
+        self.assertEqual(read(self.root / "profile/applicant.json")["skills"]["methods"], [])
+
+    def test_answered_optional_preferences_are_not_asked_again(self):
+        key = self.proposal({"applicant": {"availability": {"earliest_start": "2030-06-01"}},
+                             "search": {"target": {"locations": ["Remote"]}}})
+        confirm(self.root, key, self.evidence)
+        self.assertEqual(questions(self.root, "discover")["optional_questions"], [])
+
     def test_tampered_import_cannot_be_activated(self):
         f = self.project / "fiction.pdf"
         f.write_bytes(b"%PDF-1.4\nfiction")

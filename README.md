@@ -4,11 +4,15 @@ A portable career workflow for Codex and other agents with browser tools: privat
 
 The repository contains code, blank templates and fictional fixtures. Resumes, profiles, preferences, permissions, job decisions and application records live in the receiving project's `.career-private/` directory, which is excluded from Git.
 
+## Prepare Chrome
+
+For Codex desktop monitoring, first install the official **ChatGPT browser extension** through **Settings > Computer Use > Chrome**, then sign in to LinkedIn and X in that same Chrome profile. Make **@Chrome** available to the chat. The agent reuses those sessions and checks each site before searching. See the [Chrome setup and first-run checks](docs/BROWSER_SETUP.md), including manual sign-in recovery. The local Python commands and Codex CLI alone do not supply Chrome control.
+
 ## Start with a resume and a conversation
 
 Open this project in your agent and say:
 
-> Use career-agent to set up my private career profile. I will provide my resume. Extract the facts, let me review them together, and ask about my target roles, locations and availability. Save my information privately and help me find relevant jobs.
+> Use career-agent to set up my private career profile. I have prepared the ChatGPT browser extension and signed in to LinkedIn and X in Chrome. Check that you can use that Chrome profile. I will provide my resume. Extract the facts, let me review them together, and ask about my target roles, locations and availability. Save my information privately and help me find relevant jobs.
 
 The agent imports a PDF, DOCX, TXT or Markdown resume, prepares a draft, and asks for confirmation of extracted facts. You can also start entirely through conversation. Unknown facts stay empty. The agent maintains structured JSON and a readable `PROFILE.md`; manual entry is optional.
 
@@ -36,6 +40,7 @@ python3 career.py doctor
 python3 career.py import-resume /path/to/resume.pdf
 python3 career.py questions --stage discover
 python3 career.py monitor status
+python3 career.py browser status
 ```
 
 In Codex, read `AGENTS.md` and invoke `$career-agent`. The project skill lives in `.agents/skills/career-agent/SKILL.md`. Other agents can read the same instructions directly.
@@ -75,7 +80,7 @@ project/
 | --- | --- |
 | Intake, literal answer routing, inventory, accounting, monitoring state and reports | Local Python |
 | Resume interpretation, matching, dialogue and dynamic form understanding | Host agent |
-| LinkedIn/X discovery, official opening checks and website actions | Supported browser/search tools and the current user's authorization |
+| LinkedIn/X discovery, official opening checks and website actions | Connected Chrome profile through the ChatGPT browser extension (or the receiving agent's supported Chrome adapter), signed-in sites and current authorization |
 | Recurring monitoring | Host scheduler registration and an available execution environment |
 | Email verification | Connected email tool or tool-required manual handoff |
 | Tailored resume editing and review | Selected tailored mode, distinct writer/reviewer, TeX and Poppler |
@@ -95,3 +100,5 @@ python3 tools/privacy_check.py --staged
 ```
 
 The hook scans staged bytes; CI scans committed files and runs tests. Private runtime, document/database artifacts, credentials and obvious personal email/home paths are blocked. Review source prose and git author metadata before publishing. See [privacy](docs/PRIVACY.md).
+
+For the reproducible fictional new-user walkthrough and the separate live browser/scheduler checks, see [acceptance testing](docs/ACCEPTANCE.md).

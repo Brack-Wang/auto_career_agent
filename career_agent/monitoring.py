@@ -6,6 +6,7 @@ import html
 import re
 import shlex
 import sqlite3
+import sys
 from types import SimpleNamespace
 from urllib.parse import quote
 from zoneinfo import ZoneInfo
@@ -65,6 +66,7 @@ def allowed(root):
 
 
 def status(root):
+    from . import browser
     root = init(root)
     settings = config(root)
     stored = settings.get("scheduler")
@@ -72,6 +74,7 @@ def status(root):
               "timezone": settings["timezone"], "channels": settings["channels"],
               "scheduler": stored, "registration": "recorded" if stored else "not_registered",
               "discovery_permission": read(root / "permissions.json").get("mode"),
+              "browser": browser.status(root),
               "runs_saved": len(index(root)["runs"]), "tracked_roles": len(index(root)["roles"]),
               "note": "Scheduler status is the last recorded tool result. Verify it through the host scheduler; this CLI does not run in the background."}
     return result
@@ -116,17 +119,27 @@ def scheduler_prompt(root):
     settings = config(root)
     if not settings["enabled"]:
         raise ValueError("Configure an explicitly requested monitoring schedule first")
-    command = "python3 " + shlex.quote(str(CODE / "career.py")) + " --workspace " + shlex.quote(str(root))
+    command = shlex.quote(sys.executable) + " " + shlex.quote(str(CODE / "career.py")) + " --workspace " + shlex.quote(str(root))
     prompt = f"""Run daily career monitoring in project {root.parent}. Read {CODE / 'AGENTS.md'},
 {CODE / 'docs/MONITORING.md'} and the private monitoring config at {root / CONFIG}.
 Use private workspace {root}. Before browsing, check current permissions and monitoring.enabled;
 stop if either pauses discovery. Monitoring is discovery-only, even if other application work is authorized.
 Run {command} monitor start --run-id <a-new-safe-unique-id>.
+Read {CODE / 'docs/BROWSER_SETUP.md'}. Use the official ChatGPT browser extension and
+the user's previously selected, signed-in Chrome profile. Re-discover the live browser handle;
+do not reuse an expired tab ID or silently switch to an isolated browser/profile.
+Check LinkedIn and X session readiness with current host browser tools, then record the actual
+observation with browser record-check. A saved readiness record is not a live check.
+If a source requires sign-in, record it as blocked and preserve its last-success checkpoint.
+Use the host's manual sign-in handoff when needed; never ask for passwords in chat or store cookies.
 Read its private brief and the latest confirmed profile/research/resume. Build queries from relevant
 skills, experience and stated interests; keep identity/contact details out of search queries.
 Use the configured LinkedIn Jobs, recruiting Posts, accessible home feed and X hiring-post sources.
 Inspect recent observed posts and any configured public recruiting watch URLs using current supported
 tools. Follow observed employer links for exact role identity, opening status, duties and requirements.
+Verify visible search terms, location, date range and sort order; URL parameters may be ignored
+or replaced by previous account filters. Correct filters with the site's visible controls before
+counting coverage. Use Latest for X when available and record any unavailable filters as a limitation.
 Record source timestamps and access failures honestly. A blocked source is not an empty result set.
 Apply current locations, role scope, eligibility, exclusions and existing/uncertain application history.
 Match actual responsibilities to specific confirmed resume facts; distinguish interests from experience.
@@ -136,7 +149,7 @@ the user that daily digest, and surface tool-required input. Do not repeat uncha
 Do not fill forms, upload resumes, submit, like/follow, send messages or email. Never bypass login,
 CAPTCHA, rate limits or tool restrictions. If interrupted, use the documented lock inspection/recovery;
 never delete an existing lock based on age. Do not claim exhaustive LinkedIn/X coverage.
-"""
+""".strip()
     target = root / "auto_apply/reports/monitor-scheduler-prompt.txt"
     write(target, prompt.encode())
     return {"prompt_file": "auto_apply/reports/monitor-scheduler-prompt.txt", "prompt_sha256": sha(prompt.encode()),
@@ -178,6 +191,7 @@ def start(root, run_id, at=None):
     owner = SYNC.execute(SimpleNamespace(command="init-run", state_dir=root / "job_list/discovery", run_id=run_id,
                                          owner="monitor-coordinator", allowed_agent=[]))
     brief = {"run_id": run_id, "profile_basis_sha256": basis_hash, "created_at": at.isoformat(),
+             "browser_preflight_required": True, "browser_setup_guide": "docs/BROWSER_SETUP.md",
              "profile_changed_since_last_run": previous.get("profile_basis_sha256") != basis_hash,
              "read_current_files": ["profile/applicant.json", "profile/research.json", "resume/active.json", "resume/CV.pdf", "permissions.json", "auto_apply/config/job_search.json"],
              "search_windows": windows, "watch_urls": settings["watch_urls"], "shortlist_limit": settings["shortlist_limit"],

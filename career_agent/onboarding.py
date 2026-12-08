@@ -93,7 +93,13 @@ def merge_checked(base, patch, path=""):
         if key not in base or key == "source_ids":
             raise ValueError("Unknown or managed field: " + path + key)
         old = base[key]
-        if isinstance(old, dict) and old:
+        if path == "" and key == "skills":
+            if not isinstance(value, dict):
+                raise ValueError("Expected an object at skills")
+            # Skill categories are user-defined, including after the first import.
+            # Merge categories; an explicit list replaces that category's values.
+            result[key] = {**old, **value}
+        elif isinstance(old, dict) and old:
             result[key] = merge_checked(old, value, path + key + ".")
         elif isinstance(old, list):
             if not isinstance(value, list):
@@ -250,8 +256,11 @@ def questions(root, stage):
     for key, question in [("role_families", "Which types of roles are you looking for?"), ("countries", "Which countries or regions should the search cover?")]:
         if not search["target"].get(key):
             missing.append({"field": "search.target." + key, "question": question})
-    optional = [{"field": "availability", "question": "Do you have availability dates or weekly-hour requirements? You can leave this open."},
-                {"field": "search.target.locations", "question": "Do you have city, remote-work or relocation preferences?"}]
+    optional = []
+    if not any(v is not None for v in app["availability"].values()):
+        optional.append({"field": "availability", "question": "Do you have availability dates or weekly-hour requirements? You can leave this open."})
+    if not search["target"].get("locations"):
+        optional.append({"field": "search.target.locations", "question": "Do you have city, remote-work or relocation preferences?"})
     if stage == "apply":
         for group, key, question in [("identity", "full_name", "What name should be used on applications?"),
                                      ("contact", "email", "Which email address should be used for applications?")]:

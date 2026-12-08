@@ -2,6 +2,8 @@
 
 Use Python 3.10+ on macOS, Linux or WSL. Core operations require no API key and no Python package installation. For PDF extraction/layout checks install Poppler (`pdftotext` and `pdfinfo`) with the operating system's package manager. Tailored LaTeX resumes also need a compatible TeX engine. Native Windows is not supported by the POSIX discovery lock helper; use WSL.
 
+Check `python3 --version` first. Some systems still resolve `python3` to Python 3.9; select a supported executable such as `python3.13` and substitute it in every example. `doctor` reports the interpreter path. Generated scheduler prompts pin that executable so a different scheduled PATH cannot silently select an unsupported Python. Keep the interpreter available or regenerate/update the host schedule after changing environments. Quote paths containing spaces, for example `--project "/path/to/My Project"`.
+
 Two supported layouts:
 
 1. Open the cloned repository as the career project. Run `python3 career.py onboard` from its root.
@@ -17,4 +19,4 @@ Codex discovers the repository skill through `.agents/skills/career-agent/SKILL.
 
 Before live applications, the host must expose supported tools for current browser observations, input, uploads and confirmation evidence. If email verification is needed, connect a supported email tool or use the tool's manual handoff. No login session, credential or connected account ships with this project. See `auto_apply/docs/ADAPTER_GUIDE.md` for the interface contract. Local smoke tests cover onboarding and offline adapters; they do not certify every employer's live website.
 
-Daily monitoring requires both supported LinkedIn/X access and a registered host scheduler. Installation adds an inactive private monitoring template; it never copies or activates the publisher's schedule. Existing installations receive the new file only when absent. See [MONITORING.md](MONITORING.md) for configuration, scheduler readback, run reports and recovery. A local schedule also needs the host execution environment to be available at run time.
+Daily monitoring requires both supported LinkedIn/X access and a registered host scheduler. For Codex desktop, prepare the official ChatGPT browser extension in the signed-in Chrome profile and follow [BROWSER_SETUP.md](BROWSER_SETUP.md). Codex CLI can run the local helpers but needs a host with browser and scheduler tools to complete live monitoring. Installation adds inactive private monitoring/browser templates; it never copies or activates the publisher's schedule. Existing installations receive new files only when absent. See [MONITORING.md](MONITORING.md) for configuration, scheduler readback, run reports and recovery. A local schedule also needs the host execution environment to be available at run time.

@@ -33,6 +33,11 @@ def main(argv=None):
     ins.add_argument("--project", type=Path, required=True)
     sub.add_parser("inventory")
     sub.add_parser("tracker")
+    browser = sub.add_parser("browser", help="Chrome setup and last host-observed readiness; no browser actions")
+    bsub = browser.add_subparsers(dest="browser_operation", required=True)
+    bsub.add_parser("status")
+    bcheck = bsub.add_parser("record-check")
+    bcheck.add_argument("--file", type=Path, required=True)
     monitor = sub.add_parser("monitor", help="Daily LinkedIn/X monitoring state; host agent supplies browsing and scheduling")
     msub = monitor.add_subparsers(dest="monitor_operation", required=True)
     msub.add_parser("status")
@@ -47,19 +52,24 @@ def main(argv=None):
     finish.add_argument("--token", required=True)
     finish.add_argument("--file", type=Path, required=True)
     args = parser.parse_args(argv)
+    if sys.version_info < (3, 10):
+        print(json.dumps({"error": "Python 3.10 or newer is required. Select a supported Python interpreter and use it for every command."}), file=sys.stderr)
+        return 2
     try:
         root = args.workspace
         if args.command in {"onboard", "init"}:
             init(root)
             result = import_resume(root, args.resume) if args.resume else {"initialized": True, "next": "questions --stage discover"}
         elif args.command == "doctor":
+            from . import browser
             init(root)
             monitoring = read(root / "auto_apply/config/monitoring.json")
             result = {"python_supported": sys.version_info >= (3, 10), "platform": sys.platform,
                       "discovery_locking_supported": sys.platform != "win32",
                       "pdftotext_available": bool(shutil.which("pdftotext")), "pdfinfo_available": bool(shutil.which("pdfinfo")),
                       "discovery": questions(root, "discover"), "application": questions(root, "apply"),
-                      "browser_adapter": "Provided by host agent; not probed by offline doctor",
+                      "python_executable": sys.executable,
+                      "browser": browser.status(root),
                       "legacy_schedule_enabled": read(root / "auto_apply/config/job_search.json")["schedule"]["enabled"],
                       "monitoring": {"enabled_locally": monitoring["enabled"], "daily_time": monitoring["daily_time"], "timezone": monitoring["timezone"],
                                      "scheduler_last_recorded_status": (monitoring.get("scheduler") or {}).get("status"),
@@ -89,6 +99,9 @@ def main(argv=None):
             return subprocess.call([sys.executable, str(CODE / "tools/update_tracker.py"),
                                     "--jobs", str(root / "job_list/confirmed_jobs.json"),
                                     "--output", str(root / "applied_list")])
+        elif args.command == "browser":
+            from . import browser
+            result = browser.status(root) if args.browser_operation == "status" else browser.record_check(root, args.file)
         elif args.command == "monitor":
             from . import monitoring
             if args.monitor_operation == "status":

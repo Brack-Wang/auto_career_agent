@@ -4,6 +4,10 @@ The default is resume plus conversation. The agent maintains structured files, a
 
 All commands below run from PROJECT. Substitute `career.py` with `.career-agent/career.py` for an installed project. Global `--workspace` goes before the subcommand. No personal values need to appear in shell arguments; proposals and evidence are files under PRIVATE.
 
+## 0. Check the execution environment
+
+Select Python 3.10+ and use that same executable throughout setup. For live discovery, prepare Chrome and the official ChatGPT browser extension using [BROWSER_SETUP.md](BROWSER_SETUP.md). Check the connected profile and both site sessions. Resume import and conversation can proceed while browser setup is incomplete; report the remaining live capability clearly.
+
 ## 1. Initialize and import
 
 ```sh
@@ -51,6 +55,8 @@ python3 career.py profile propose --file .career-private/intake/proposal.json
 
 This creates `intake/draft.json` and returns its SHA-256. Show a readable summary of changed facts, unresolved ambiguities and intended active resume. Ask the user once for the relevant missing/uncertain facts and confirmation. Use existing clear instructions when they already confirm the exact changes.
 
+Skill categories are user-defined. Adding a category preserves existing categories; a supplied value replaces that category. `questions` omits optional availability/location prompts once those preferences are recorded. For intentionally unanswered optional questions, use the existing conversation context instead of repeatedly asking.
+
 ## 3. Confirm the reviewed draft
 
 The agent writes `intake/confirmation.json` with `user_confirmation` (the actual user statement) and `conversation_ref` (a real local/chat reference). Do not invent a reference, copy a sample approval or interpret silence as approval. A manually prepared proposal can be explicitly confirmed by its author through the same dialogue.
@@ -87,4 +93,4 @@ Run `doctor`, read PRIVATE/permissions.json, current config and application hist
 
 ## 6. Optional daily job monitoring
 
-Offer daily LinkedIn/X monitoring after profile setup. If requested, collect the time and timezone, then follow [MONITORING.md](MONITORING.md) to configure it and register it through the host scheduler. Reuse the confirmed resume and preferences; every run reloads them. Leave the scheduler unregistered until its actual tool call succeeds. Monitoring only discovers and reports; it does not grant application or outreach permission.
+Offer daily LinkedIn/X monitoring after profile setup. If requested, collect the time and timezone, complete the Chrome/channel checks, then follow [MONITORING.md](MONITORING.md) to configure it and register it through the host scheduler. Reuse the confirmed resume and preferences; every run reloads them. Leave the scheduler unregistered until its actual tool call succeeds. Monitoring only discovers and reports; it does not grant application or outreach permission.
